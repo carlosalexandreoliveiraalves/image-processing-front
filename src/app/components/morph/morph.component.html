@@ -1,0 +1,218 @@
+<mat-expansion-panel class="flat-style-panel">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      <mat-icon matListItemIcon>aspect_ratio</mat-icon>
+      <span>Morfologia</span>
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <div class="filter-options-list">
+    <div class="morph-operation-group">
+      <mat-checkbox
+        [(ngModel)]="activeOperations.dilate"
+        (change)="requestOperationToggle('dilate')"
+      >
+        Dilatação
+      </mat-checkbox>
+      @if(activeOperations.dilate) {
+      <div class="slider-controls">
+        <label class="slider-label"
+          >Kernel: {{ morphParams.dilate.kernelSize }}</label
+        >
+        <input
+          type="range"
+          class="custom-slider"
+          min="1"
+          max="31"
+          step="2"
+          [value]="morphParams.dilate.kernelSize"
+          (input)="onSliderChange('dilate', 'kernelSize', $event)"
+          (change)="requestOperationToggle('dilate')"
+        />
+        <label class="slider-label"
+          >Iterações: {{ morphParams.dilate.iterations }}</label
+        >
+        <input
+          type="range"
+          class="custom-slider"
+          min="1"
+          max="10"
+          step="1"
+          [value]="morphParams.dilate.iterations"
+          (input)="onSliderChange('dilate', 'iterations', $event)"
+          (change)="requestOperationToggle('dilate')"
+        />
+      </div>
+      }
+    </div>
+
+    <div class="morph-operation-group">
+      <mat-checkbox
+        [(ngModel)]="activeOperations.erode"
+        (change)="requestOperationToggle('erode')"
+      >
+        Erosão
+      </mat-checkbox>
+      @if(activeOperations.erode) {
+      <div class="slider-controls">
+        <label class="slider-label"
+          >Kernel: {{ morphParams.erode.kernelSize }}</label
+        >
+        <input
+          type="range"
+          class="custom-slider"
+          min="1"
+          max="31"
+          step="2"
+          [value]="morphParams.erode.kernelSize"
+          (input)="onSliderChange('erode', 'kernelSize', $event)"
+          (change)="requestOperationToggle('erode')"
+        />
+        <label class="slider-label"
+          >Iterações: {{ morphParams.erode.iterations }}</label
+        >
+        <input
+          type="range"
+          class="custom-slider"
+          min="1"
+          max="10"
+          step="1"
+          [value]="morphParams.erode.iterations"
+          (input)="onSliderChange('erode', 'iterations', $event)"
+          (change)="requestOperationToggle('erode')"
+        />
+      </div>
+      }
+    </div>
+
+    <div class="morph-operation-group">
+      <mat-checkbox
+        [(ngModel)]="activeOperations.open"
+        (change)="requestOperationToggle('open')"
+      >
+        Abertura (Open)
+      </mat-checkbox>
+      @if(activeOperations.open) {
+      <div class="slider-controls">
+        <label class="slider-label"
+          >Kernel: {{ morphParams.open.kernelSize }}</label
+        >
+        <input
+          type="range"
+          class="custom-slider"
+          min="1"
+          max="31"
+          step="2"
+          [value]="morphParams.open.kernelSize"
+          (input)="onSliderChange('open', 'kernelSize', $event)"
+          (change)="requestOperationToggle('open')"
+        />
+      </div>
+      }
+    </div>
+
+    <div class="morph-operation-group">
+      <mat-checkbox
+        [(ngModel)]="activeOperations.close"
+        (change)="requestOperationToggle('close')"
+      >
+        Fechamento (Close)
+      </mat-checkbox>
+      @if(activeOperations.close) {
+      <div class="slider-controls">
+        <label class="slider-label"
+          >Kernel: {{ morphParams.close.kernelSize }}</label
+        >
+        <input
+          type="range"
+          class="custom-slider"
+          min="1"
+          max="31"
+          step="2"
+          [value]="morphParams.close.kernelSize"
+          (input)="onSliderChange('close', 'kernelSize', $event)"
+          (change)="requestOperationToggle('close')"
+        />
+      </div>
+      }
+    </div>
+
+    <div class="morph-operation-group">
+      <mat-checkbox
+        [(ngModel)]="activeOperations.grad"
+        (change)="requestOperationToggle('grad')"
+      >
+        Gradiente
+      </mat-checkbox>
+      @if(activeOperations.grad) {
+      <div class="slider-controls">
+        <label class="slider-label"
+          >Kernel: {{ morphParams.grad.kernelSize }}</label
+        >
+        <input
+          type="range"
+          class="custom-slider"
+          min="1"
+          max="31"
+          step="2"
+          [value]="morphParams.grad.kernelSize"
+          (input)="onSliderChange('grad', 'kernelSize', $event)"
+          (change)="requestOperationToggle('grad')"
+        />
+      </div>
+      }
+    </div>
+
+    <div class="morph-operation-group">
+      <mat-checkbox
+        [(ngModel)]="activeOperations.tophat"
+        (change)="requestOperationToggle('tophat')"
+      >
+        Top Hat
+      </mat-checkbox>
+      @if(activeOperations.tophat) {
+      <div class="slider-controls">
+        <label class="slider-label"
+          >Kernel: {{ morphParams.tophat.kernelSize }}</label
+        >
+        <input
+          type="range"
+          class="custom-slider"
+          min="1"
+          max="31"
+          step="2"
+          [value]="morphParams.tophat.kernelSize"
+          (input)="onSliderChange('tophat', 'kernelSize', $event)"
+          (change)="requestOperationToggle('tophat')"
+        />
+      </div>
+      }
+    </div>
+
+    <div class="morph-operation-group">
+      <mat-checkbox
+        [(ngModel)]="activeOperations.blackhat"
+        (change)="requestOperationToggle('blackhat')"
+      >
+        Black Hat
+      </mat-checkbox>
+      @if(activeOperations.blackhat) {
+      <div class="slider-controls">
+        <label class="slider-label"
+          >Kernel: {{ morphParams.blackhat.kernelSize }}</label
+        >
+        <input
+          type="range"
+          class="custom-slider"
+          min="1"
+          max="31"
+          step="2"
+          [value]="morphParams.blackhat.kernelSize"
+          (input)="onSliderChange('blackhat', 'kernelSize', $event)"
+          (change)="requestOperationToggle('blackhat')"
+        />
+      </div>
+      }
+    </div>
+  </div>
+</mat-expansion-panel>

@@ -5,10 +5,13 @@ import { DashboardComponent } from './pages/dashboard/dashboard.component';
 
 export const routes: Routes = [
 
-    { path: '', component: HomeComponent, children: [
-        { path: 'processar-imagem', component: VideoComponent },
-        {path: 'dashboard', component: DashboardComponent}
+    // { path: '', component: HomeComponent, children: [
+    //     { path: 'processar-imagem', component: VideoComponent },
+    //     {path: 'dashboard', component: DashboardComponent}
 
-    ]}
+    // ]}
 
+    {
+        path: '', component: DashboardComponent
+    }
 ];

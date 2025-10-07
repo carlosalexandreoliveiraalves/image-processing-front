@@ -1,0 +1,88 @@
+/* Estilos do painel e seu conteúdo */
+:host {
+  display: block; // Garante que o componente ocupe espaço
+}
+
+// Estilo base para o painel de expansão
+mat-expansion-panel {
+  box-shadow: none !important;
+  background-color: #f9f9f9;
+}
+
+// Estilo para o título do painel
+mat-panel-title {
+  mat-icon {
+    padding-right: 2vh;
+    padding-left: 1vh;
+    transform: scale(1.1);
+    color: #3f51b5; // Cor primária do ícone
+  }
+
+  span {
+    font-size: 1.2em;
+  }
+}
+
+// Estilo para a lista de filtros dentro do painel
+.filter-options-list {
+  display: flex;
+  flex-direction: column;
+}
+
+.filter-option-item {
+  // Você pode adicionar estilos específicos para cada item aqui se precisar
+  // Por exemplo, um padding:
+  padding: 4px 16px;
+}
+
+/* Estilos dos sliders */
+.slider-controls {
+  display: flex;
+  flex-direction: column;
+  padding: 8px 16px 16px 16px;
+  gap: 4px;
+}
+
+.slider-label {
+  font-size: 14px;
+  color: rgba(0, 0, 0, 0.6);
+  margin-top: 8px; /* Adiciona espaço acima de cada label */
+}
+
+/* Estilização principal do slider customizado */
+.custom-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 100%;
+  height: 6px;
+  background: #d3d3d3;
+  border-radius: 5px;
+  outline: none;
+  opacity: 0.7;
+  transition: opacity 0.2s;
+  cursor: pointer;
+
+  &:hover {
+    opacity: 1;
+  }
+
+  /* Polegar para Chrome/Safari */
+  &::-webkit-slider-thumb {
+    -webkit-appearance: none;
+    appearance: none;
+    width: 18px;
+    height: 18px;
+    background: #3f51b5; /* Cor primária do Angular Material */
+    border-radius: 50%;
+    border: none;
+  }
+
+  /* Polegar para Firefox */
+  &::-moz-range-thumb {
+    width: 18px;
+    height: 18px;
+    background: #3f51b5;
+    border-radius: 50%;
+    border: none;
+  }
+}

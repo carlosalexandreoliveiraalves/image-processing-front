@@ -1,0 +1,195 @@
+<mat-expansion-panel class="flat-style-panel">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      <mat-icon matListItemIcon>contrast</mat-icon>
+      <span>Binarização</span>
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <div class="filter-options-list">
+    <mat-checkbox
+      [(ngModel)]="activeOperations.threshold"
+      (change)="requestOperationToggle('threshold')"
+    >
+      Threshold
+    </mat-checkbox>
+    @if(activeOperations.threshold) {
+    <div class="slider-controls">
+      <label class="slider-label"
+        >Valor do Limiar: {{ binarizationParams.threshold.thresh_val }}</label
+      >
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="binarizationParams.threshold.thresh_val"
+        (input)="onBinarizationSliderChange('thresh_val', $event)"
+        (change)="requestOperationToggle('threshold')"
+      />
+      <label class="slider-label"
+        >Valor Máximo: {{ binarizationParams.threshold.max_val }}</label
+      >
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="binarizationParams.threshold.max_val"
+        (input)="onBinarizationSliderChange('max_val', $event)"
+        (change)="requestOperationToggle('threshold')"
+      />
+    </div>
+    }
+
+    <mat-checkbox
+      [(ngModel)]="activeOperations.threshold_inv"
+      (change)="requestOperationToggle('threshold_inv')"
+    >
+      Threshold Invertido
+    </mat-checkbox>
+    @if(activeOperations.threshold_inv) {
+    <div class="slider-controls">
+      <label class="slider-label"
+        >Valor do Limiar: {{ binarizationParams.threshold.thresh_val }}</label
+      >
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="binarizationParams.threshold.thresh_val"
+        (input)="onBinarizationSliderChange('thresh_val', $event)"
+        (change)="requestOperationToggle('threshold_inv')"
+      />
+      <label class="slider-label"
+        >Valor Máximo: {{ binarizationParams.threshold.max_val }}</label
+      >
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="binarizationParams.threshold.max_val"
+        (input)="onBinarizationSliderChange('max_val', $event)"
+        (change)="requestOperationToggle('threshold_inv')"
+      />
+    </div>
+    }
+
+    <mat-checkbox
+      [(ngModel)]="activeOperations.threshold_trunc"
+      (change)="requestOperationToggle('threshold_trunc')"
+    >
+      Threshold Trunc
+    </mat-checkbox>
+    @if(activeOperations.threshold_trunc) {
+    <div class="slider-controls">
+      <label class="slider-label"
+        >Valor do Limiar: {{ binarizationParams.threshold.thresh_val }}</label
+      >
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="binarizationParams.threshold.thresh_val"
+        (input)="onBinarizationSliderChange('thresh_val', $event)"
+        (change)="requestOperationToggle('threshold_trunc')"
+      />
+      <label class="slider-label"
+        >Valor Máximo: {{ binarizationParams.threshold.max_val }}</label
+      >
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="binarizationParams.threshold.max_val"
+        (input)="onBinarizationSliderChange('max_val', $event)"
+        (change)="requestOperationToggle('threshold_trunc')"
+      />
+    </div>
+    }
+
+    <mat-checkbox
+      [(ngModel)]="activeOperations.threshold_tozero"
+      (change)="requestOperationToggle('threshold_tozero')"
+    >
+      Threshold To Zero
+    </mat-checkbox>
+    @if(activeOperations.threshold_tozero) {
+    <div class="slider-controls">
+      <label class="slider-label"
+        >Valor do Limiar: {{ binarizationParams.threshold.thresh_val }}</label
+      >
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="binarizationParams.threshold.thresh_val"
+        (input)="onBinarizationSliderChange('thresh_val', $event)"
+        (change)="requestOperationToggle('threshold_tozero')"
+      />
+      <label class="slider-label"
+        >Valor Máximo: {{ binarizationParams.threshold.max_val }}</label
+      >
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="binarizationParams.threshold.max_val"
+        (input)="onBinarizationSliderChange('max_val', $event)"
+        (change)="requestOperationToggle('threshold_tozero')"
+      />
+    </div>
+    }
+
+    <mat-checkbox
+      [(ngModel)]="activeOperations.threshold_tozero_inv"
+      (change)="requestOperationToggle('threshold_tozero_inv')"
+    >
+      Threshold To Zero Inv
+    </mat-checkbox>
+    @if(activeOperations.threshold_tozero_inv) {
+    <div class="slider-controls">
+      <label class="slider-label"
+        >Valor do Limiar: {{ binarizationParams.threshold.thresh_val }}</label
+      >
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="binarizationParams.threshold.thresh_val"
+        (input)="onBinarizationSliderChange('thresh_val', $event)"
+        (change)="requestOperationToggle('threshold_tozero_inv')"
+      />
+      <label class="slider-label"
+        >Valor Máximo: {{ binarizationParams.threshold.max_val }}</label
+      >
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="binarizationParams.threshold.max_val"
+        (input)="onBinarizationSliderChange('max_val', $event)"
+        (change)="requestOperationToggle('threshold_tozero_inv')"
+      />
+    </div>
+    }
+  </div>
+</mat-expansion-panel>

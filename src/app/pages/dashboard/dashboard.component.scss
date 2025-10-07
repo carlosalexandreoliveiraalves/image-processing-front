@@ -52,9 +52,6 @@ mat-grid-tile {
 }
 
 .morph-operation-group {
-  margin-bottom: 16px;
-  padding-bottom: 12px;
-  border-bottom: 1px solid rgba(0, 0, 0, 0.1);
 
   &:last-child {
     border-bottom: none;
@@ -108,12 +105,20 @@ mat-grid-tile {
   border-right: 1px solid #e0e0e0;
 }
 
+mat-grid-tile {
+  border-radius: 20px;
+}
+
 .sidebar-container {
   width: 100%;
   height: 100%;
   padding: 20px;
   box-sizing: border-box;
   overflow-y: scroll;
+  
+  mat-icon {
+    color: #3f51b5;
+  }
 
   h3 {
     margin-top: 0;
@@ -131,6 +136,10 @@ mat-grid-tile {
       background-color: rgba(0, 0, 0, 0.05);
     }
   }
+}
+
+.sidebar-container::-webkit-scrollbar {
+  display: none;
 }
 
 .video-container {
@@ -215,4 +224,38 @@ mat-grid-tile {
     border-radius: 50%;
     border: none;
   }
+}
+
+
+// PARA A LISTA DE OPERAÇÕES EXECUTADAS
+
+
+.footer-controls {
+  display: flex;
+  justify-content: space-between; // Alinha os botões à esquerda e a lista à direita
+  align-items: center;
+  width: 100%;
+  padding: 0 24px;
+}
+
+.pipeline-display {
+  display: flex;
+  align-items: center;
+  gap: 8px; // Espaço entre os itens e as setas
+  background-color: rgba(0, 0, 0, 0.05);
+  padding: 8px 16px;
+  border-radius: 16px;
+}
+
+.pipeline-item {
+  font-size: 14px;
+  font-weight: 500;
+  color: #3f51b5; // Cor primária
+}
+
+.pipeline-arrow {
+  font-size: 20px;
+  width: 20px;
+  height: 20px;
+  color: rgba(0, 0, 0, 0.54);
 }

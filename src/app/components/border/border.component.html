@@ -1,0 +1,42 @@
+<mat-expansion-panel class="flat-style-panel">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      <mat-icon matListItemIcon>border_style</mat-icon>
+      <span>Detector de Borda</span>
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <div class="filter-options-list">
+    <mat-checkbox
+      [(ngModel)]="activeOperations.canny"
+      (change)="requestOperationToggle('canny')">
+      Canny
+    </mat-checkbox>
+    @if(activeOperations.canny) {
+    <div class="slider-controls">
+      <label class="slider-label">Threshold 1: {{ edgeParams.canny.threshold1 }}</label>
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="edgeParams.canny.threshold1"
+        (input)="onEdgeSliderChange('threshold1', $event)"
+        (change)="requestOperationToggle('canny')"
+      />
+      <label class="slider-label">Threshold 2: {{ edgeParams.canny.threshold2 }}</label>
+      <input
+        type="range"
+        class="custom-slider"
+        min="0"
+        max="255"
+        step="1"
+        [value]="edgeParams.canny.threshold2"
+        (input)="onEdgeSliderChange('threshold2', $event)"
+        (change)="requestOperationToggle('canny')"
+      />
+    </div>
+    }
+  </div>
+</mat-expansion-panel>

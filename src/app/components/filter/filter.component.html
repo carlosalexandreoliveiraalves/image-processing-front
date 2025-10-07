@@ -1,0 +1,62 @@
+<mat-expansion-panel class="flat-style-panel">
+  <mat-expansion-panel-header>
+    <mat-panel-title>
+      <mat-icon matListItemIcon>filter_alt</mat-icon>
+      <span>Filtros de Suavização</span>
+    </mat-panel-title>
+  </mat-expansion-panel-header>
+
+  <div class="filter-options-list">
+    <div class="filter-option-item">
+      <mat-checkbox
+        [(ngModel)]="activeOperations.gaussian_blur"
+        (change)="requestOperationToggle('gaussian_blur')"
+      >
+        Gaussian Blur
+      </mat-checkbox>
+      @if(activeOperations.gaussian_blur) {
+      <div class="slider-controls">
+        <label class="slider-label"
+          >Kernel Size: {{ smoothingParams.gaussian_blur.ksize }}</label
+        >
+        <input
+          type="range"
+          class="custom-slider"
+          min="1"
+          max="101"
+          step="2"
+          [value]="smoothingParams.gaussian_blur.ksize"
+          (input)="onFilterSliderChange('gaussian_blur', $event)"
+          (change)="requestOperationToggle('gaussian_blur')"
+        />
+      </div>
+      }
+    </div>
+
+    <div class="filter-option-item">
+      <mat-checkbox
+        [(ngModel)]="activeOperations.median_blur"
+        (change)="requestOperationToggle('median_blur')"
+      >
+        Median Blur
+      </mat-checkbox>
+      @if(activeOperations.median_blur) {
+      <div class="slider-controls">
+        <label class="slider-label"
+          >Kernel Size: {{ smoothingParams.median_blur.ksize }}</label
+        >
+        <input
+          type="range"
+          class="custom-slider"
+          min="1"
+          max="101"
+          step="2"
+          [value]="smoothingParams.median_blur.ksize"
+          (input)="onFilterSliderChange('median_blur', $event)"
+          (change)="requestOperationToggle('median_blur')"
+        />
+      </div>
+      }
+    </div>
+  </div>
+</mat-expansion-panel>
