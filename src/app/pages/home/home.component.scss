@@ -1,0 +1,62 @@
+/* Faz o container principal ocupar 100% da altura da tela */
+.sidenav-header {
+  height: 80px;
+  display: flex;
+  align-items: center;
+  justify-content: space-evenly;
+  font-size: 20px;
+  font-weight: bold;
+  border-bottom: 2px solid #e0e0e0;
+
+  img {
+    width: 60px;
+    height: 60px;
+    border: 3px solid #ccc;
+    border-radius: 50%;
+  }
+
+  h1 {
+    font-weight: 500;
+    margin: 0;
+    color: rgb(0, 0, 73);
+  }
+}
+
+.app-container {
+  height: 100vh;
+  width: 100vw;
+  background-color: rgb(243, 243, 243);
+}
+
+/* Define uma largura para o menu lateral */
+.sidenav {
+  width: 350px;
+  padding: 10px;
+}
+
+.menu-header {
+  text-align: center;
+  font-weight: 500;
+}
+
+/* Espaçamento para o ícone no item da lista */
+.menu-item-text {
+  margin-left: 8px;
+}
+
+/* Espaçamento para o ícone do menu na barra de ferramentas */
+.menu-icon {
+  margin-right: 15px;
+}
+
+/* Garante que o conteúdo principal tenha um padding */
+.main-content {
+  padding: 20px;
+}
+
+a {
+  display: flex;
+  flex-direction: row;
+  justify-content: center;
+  align-items: center;
+}

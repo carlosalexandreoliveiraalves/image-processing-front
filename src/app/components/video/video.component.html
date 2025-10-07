@@ -1,0 +1,93 @@
+<mat-card class="video-processor-card">
+  <mat-card-header>
+    <mat-toolbar color="primary">
+      <span>Processador de Vídeo em Tempo Real</span>
+    </mat-toolbar>
+  </mat-card-header>
+  <mat-card-content class="card-content">
+    <div class="main-container">
+      <div class="video-container">
+        <canvas #canvasElement class="video-canvas"></canvas>
+        <video #videoElement hidden></video>
+      </div>
+
+      <div class="side-buttons">
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="setRemoteOperation('hsv')"
+          [disabled]="!isCameraOn"
+        >
+          Cor (HSV)
+        </button>
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="setRemoteOperation('gaussian_blur', { ksize: 15 })"
+          [disabled]="!isCameraOn"
+        >
+          Filtro (Blur)
+        </button>
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="
+            setRemoteOperation('canny', { threshold1: 50, threshold2: 150 })
+          "
+          [disabled]="!isCameraOn"
+        >
+          Borda (Canny)
+        </button>
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="setRemoteOperation('threshold', { thresh_val: 120 })"
+          [disabled]="!isCameraOn"
+        >
+          Binarização
+        </button>
+        <button
+          mat-raised-button
+          color="primary"
+          (click)="setRemoteOperation('dilate', { kernel_size: 7 })"
+          [disabled]="!isCameraOn"
+        >
+          Morfologia (Dilate)
+        </button>
+
+        <hr />
+        <button
+          mat-raised-button
+          color="accent"
+          (click)="setLocalFilter('grayscale')"
+          [disabled]="!isCameraOn"
+        >
+          Grayscale (Local)
+        </button>
+        <button
+          mat-raised-button
+          color="accent"
+          (click)="setLocalFilter('threshold')"
+          [disabled]="!isCameraOn"
+        >
+          Threshold (Local)
+        </button>
+      </div>
+    </div>
+
+    <div class="bottom-controls">
+      <button mat-fab extended color="primary" (click)="toggleCamera()">
+        <mat-icon>{{ isCameraOn ? "videocam_off" : "videocam" }}</mat-icon>
+        {{ isCameraOn ? "Parar Câmera" : "Iniciar Câmera" }}
+      </button>
+      <button
+        mat-stroked-button
+        (click)="clearOperation()"
+        [disabled]="!isCameraOn"
+      >
+        <mat-icon>refresh</mat-icon>
+        Remover Filtro
+      </button>
+    </div>
+  </mat-card-content>
+</mat-card>

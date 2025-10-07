@@ -1,0 +1,561 @@
+<mat-grid-list cols="4" rowHeight="120px" gutterSize="20px">
+  <mat-grid-tile [colspan]="4" [rowspan]="1">
+    <div class="header-container">
+      <button mat-card class="action-card">
+        <mat-icon color="primary">videocam</mat-icon>
+        <mat-card-content>
+          <div class="card-title">Abrir webcam</div>
+          <div class="card-subtitle">Tempo real</div>
+        </mat-card-content>
+      </button>
+
+      <button mat-card class="action-card">
+        <mat-icon color="primary">movie</mat-icon>
+        <mat-card-content>
+          <div class="card-title">Analisar vídeo</div>
+          <div class="card-subtitle">Carregar arquivo</div>
+        </mat-card-content>
+      </button>
+
+      <button mat-card class="action-card">
+        <mat-icon>history</mat-icon>
+        <mat-card-content>
+          <div class="card-title">Histórico</div>
+          <div class="card-subtitle">Ver análises</div>
+        </mat-card-content>
+      </button>
+
+      <button mat-card class="action-card">
+        <mat-icon>settings</mat-icon>
+        <mat-card-content>
+          <div class="card-title">Configurações</div>
+          <div class="card-subtitle">Ajustar parâmetros</div>
+        </mat-card-content>
+      </button>
+    </div>
+  </mat-grid-tile>
+
+  <mat-grid-tile [colspan]="1" [rowspan]="6" class="sidebar-tile">
+    <div class="sidebar-container">
+      <h3>Ferramentas de Análise</h3>
+      <mat-nav-list>
+        <mat-expansion-panel class="flat-style-panel" [expanded]="true">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon matListItemIcon>palette</mat-icon>
+              <span>Conversão de Cor</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="filter-options-list">
+            <mat-radio-group
+              [(ngModel)]="selectedColorConversion"
+              (change)="onColorConversionChange()"
+            >
+              <mat-radio-button value="none">Original (BGR)</mat-radio-button>
+              <mat-radio-button value="grayscale"
+                >Tons de Cinza</mat-radio-button
+              >
+              <mat-radio-button value="hsv">HSV</mat-radio-button>
+            </mat-radio-group>
+          </div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel class="flat-style-panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon matListItemIcon>filter_alt</mat-icon>
+              <span>Filtros de Suavização</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="filter-options-list">
+            <div class="filter-option-item">
+              <mat-checkbox
+                [(ngModel)]="activeOperations.gaussian_blur"
+                (change)="applyOperations()"
+              >
+                Gaussian Blur
+              </mat-checkbox>
+            </div>
+
+            <div class="filter-option-item">
+              <mat-checkbox
+                [(ngModel)]="activeOperations.median_blur"
+                (change)="applyOperations()"
+              >
+                Median Blur
+              </mat-checkbox>
+            </div>
+          </div>
+        </mat-expansion-panel>
+
+        <mat-expansion-panel class="flat-style-panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon matListItemIcon>border_style</mat-icon>
+              <span>Detector de Borda</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="filter-options-list">
+            <mat-checkbox
+              [(ngModel)]="activeOperations.canny"
+              (change)="applyOperations()"
+            >
+              Canny
+            </mat-checkbox>
+            <mat-checkbox
+              [(ngModel)]="activeOperations.sobel"
+              (change)="applyOperations()"
+            >
+              Sobel
+            </mat-checkbox>
+          </div>
+        </mat-expansion-panel>
+
+        <!-- BINARIZAÇÃO -->
+
+        <mat-expansion-panel class="flat-style-panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon matListItemIcon>contrast</mat-icon>
+              <span>Binarização</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="filter-options-list">
+            <mat-checkbox
+              [(ngModel)]="activeOperations.threshold"
+              (change)="applyOperations()"
+            >
+              Threshold
+            </mat-checkbox>
+            @if(activeOperations.threshold) {
+            <div class="slider-controls">
+              <label class="slider-label"
+                >Valor do limiar:
+                {{ binarizationParams.threshold.thresh_val }}</label
+              >
+              <input
+                type="range"
+                class="custom-slider"
+                min="0"
+                max="255"
+                step="1"
+                [value]="binarizationParams.threshold.thresh_val"
+                (input)="onBinarizationSliderChange('thresh_val', $event)"
+                (change)="applyOperations()"
+              />
+              <label class="slider-label"
+                >Val máximo: {{ binarizationParams.threshold.max_val }}</label
+              >
+              <input
+                type="range"
+                class="custom-slider"
+                min="0"
+                max="255"
+                step="1"
+                [value]="binarizationParams.threshold.max_val"
+                (input)="onBinarizationSliderChange('max_val', $event)"
+                (change)="applyOperations()"
+              />
+            </div>
+            }
+
+            <mat-checkbox
+              [(ngModel)]="activeOperations.threshold_inv"
+              (change)="applyOperations()"
+            >
+              Threshold Invertido
+            </mat-checkbox>
+            @if(activeOperations.threshold_inv) {
+            <div class="slider-controls">
+              <label class="slider-label"
+                >Valor do limiar:
+                {{ binarizationParams.threshold.thresh_val }}</label
+              >
+              <input
+                type="range"
+                class="custom-slider"
+                min="0"
+                max="255"
+                step="1"
+                [value]="binarizationParams.threshold.thresh_val"
+                (input)="onBinarizationSliderChange('thresh_val', $event)"
+                (change)="applyOperations()"
+              />
+              <label class="slider-label"
+                >Val máximo: {{ binarizationParams.threshold.max_val }}</label
+              >
+              <input
+                type="range"
+                class="custom-slider"
+                min="0"
+                max="255"
+                step="1"
+                [value]="binarizationParams.threshold.max_val"
+                (input)="onBinarizationSliderChange('max_val', $event)"
+                (change)="applyOperations()"
+              />
+            </div>
+            }
+
+            <mat-checkbox
+              [(ngModel)]="activeOperations.threshold_trunc"
+              (change)="applyOperations()"
+            >
+              Threshold Trunc
+            </mat-checkbox>
+            @if(activeOperations.threshold_trunc) {
+            <div class="slider-controls">
+              <label class="slider-label"
+                >Valor do limiar:
+                {{ binarizationParams.threshold.thresh_val }}</label
+              >
+              <input
+                type="range"
+                class="custom-slider"
+                min="0"
+                max="255"
+                step="1"
+                [value]="binarizationParams.threshold.thresh_val"
+                (input)="onBinarizationSliderChange('thresh_val', $event)"
+                (change)="applyOperations()"
+              />
+              <label class="slider-label"
+                >Val máximo: {{ binarizationParams.threshold.max_val }}</label
+              >
+              <input
+                type="range"
+                class="custom-slider"
+                min="0"
+                max="255"
+                step="1"
+                [value]="binarizationParams.threshold.max_val"
+                (input)="onBinarizationSliderChange('max_val', $event)"
+                (change)="applyOperations()"
+              />
+            </div>
+            }
+
+            <mat-checkbox
+              [(ngModel)]="activeOperations.threshold_tozero"
+              (change)="applyOperations()"
+            >
+              Threshold To Zero
+            </mat-checkbox>
+            @if(activeOperations.threshold_tozero) {
+            <div class="slider-controls">
+              <label class="slider-label"
+                >Valor do limiar:
+                {{ binarizationParams.threshold.thresh_val }}</label
+              >
+              <input
+                type="range"
+                class="custom-slider"
+                min="0"
+                max="255"
+                step="1"
+                [value]="binarizationParams.threshold.thresh_val"
+                (input)="onBinarizationSliderChange('thresh_val', $event)"
+                (change)="applyOperations()"
+              />
+              <label class="slider-label"
+                >Val máximo: {{ binarizationParams.threshold.max_val }}</label
+              >
+              <input
+                type="range"
+                class="custom-slider"
+                min="0"
+                max="255"
+                step="1"
+                [value]="binarizationParams.threshold.max_val"
+                (input)="onBinarizationSliderChange('max_val', $event)"
+                (change)="applyOperations()"
+              />
+            </div>
+            }
+
+            <mat-checkbox
+              [(ngModel)]="activeOperations.threshold_tozero_inv"
+              (change)="applyOperations()"
+            >
+              Threshold To Zero Inv
+            </mat-checkbox>
+            @if(activeOperations.threshold_tozero_inv) {
+            <div class="slider-controls">
+              <label class="slider-label"
+                >Valor do limiar:
+                {{ binarizationParams.threshold.thresh_val }}</label
+              >
+              <input
+                type="range"
+                class="custom-slider"
+                min="0"
+                max="255"
+                step="1"
+                [value]="binarizationParams.threshold.thresh_val"
+                (input)="onBinarizationSliderChange('thresh_val', $event)"
+                (change)="applyOperations()"
+              />
+              <label class="slider-label"
+                >Val máximo: {{ binarizationParams.threshold.max_val }}</label
+              >
+              <input
+                type="range"
+                class="custom-slider"
+                min="0"
+                max="255"
+                step="1"
+                [value]="binarizationParams.threshold.max_val"
+                (input)="onBinarizationSliderChange('max_val', $event)"
+                (change)="applyOperations()"
+              />
+            </div>
+            }
+          </div>
+        </mat-expansion-panel>
+
+        <!-- MORFOLOGIA -->
+
+        <mat-expansion-panel class="flat-style-panel">
+          <mat-expansion-panel-header>
+            <mat-panel-title>
+              <mat-icon matListItemIcon>aspect_ratio</mat-icon>
+              <span>Morfologia</span>
+            </mat-panel-title>
+          </mat-expansion-panel-header>
+
+          <div class="filter-options-list">
+            <div class="morph-operation-group">
+              <mat-checkbox
+                [(ngModel)]="activeOperations.dilate"
+                (change)="applyOperations()"
+              >
+                Dilatação
+              </mat-checkbox>
+              @if(activeOperations.dilate) {
+              <div class="slider-controls">
+                <label class="slider-label"
+                  >Kernel: {{ morphParams.dilate.kernelSize }}</label
+                >
+                <input
+                  type="range"
+                  class="custom-slider"
+                  min="1"
+                  max="31"
+                  step="2"
+                  [value]="morphParams.dilate.kernelSize"
+                  (input)="onSliderChange('dilate', 'kernelSize', $event)"
+                  (change)="applyOperations()"
+                />
+                <label class="slider-label"
+                  >Iterações: {{ morphParams.dilate.iterations }}</label
+                >
+                <input
+                  type="range"
+                  class="custom-slider"
+                  min="1"
+                  max="10"
+                  step="1"
+                  [value]="morphParams.dilate.iterations"
+                  (input)="onSliderChange('dilate', 'iterations', $event)"
+                  (change)="applyOperations()"
+                />
+              </div>
+              }
+            </div>
+
+            <div class="morph-operation-group">
+              <mat-checkbox
+                [(ngModel)]="activeOperations.erode"
+                (change)="applyOperations()"
+              >
+                Erosão
+              </mat-checkbox>
+              @if(activeOperations.erode) {
+              <div class="slider-controls">
+                <label class="slider-label"
+                  >Kernel: {{ morphParams.erode.kernelSize }}</label
+                >
+                <input
+                  type="range"
+                  class="custom-slider"
+                  min="1"
+                  max="31"
+                  step="2"
+                  [value]="morphParams.erode.kernelSize"
+                  (input)="onSliderChange('erode', 'kernelSize', $event)"
+                  (change)="applyOperations()"
+                />
+                <label class="slider-label"
+                  >Iterações: {{ morphParams.erode.iterations }}</label
+                >
+                <input
+                  type="range"
+                  class="custom-slider"
+                  min="1"
+                  max="10"
+                  step="1"
+                  [value]="morphParams.erode.iterations"
+                  (input)="onSliderChange('erode', 'iterations', $event)"
+                  (change)="applyOperations()"
+                />
+              </div>
+              }
+            </div>
+
+            <div class="morph-operation-group">
+              <mat-checkbox
+                [(ngModel)]="activeOperations.open"
+                (change)="applyOperations()"
+              >
+                Open
+              </mat-checkbox>
+              @if(activeOperations.open) {
+              <div class="slider-controls">
+                <label class="slider-label"
+                  >Kernel: {{ morphParams.open.kernelSize }}</label
+                >
+                <input
+                  type="range"
+                  class="custom-slider"
+                  min="1"
+                  max="31"
+                  step="2"
+                  [value]="morphParams.open.kernelSize"
+                  (input)="onSliderChange('open', 'kernelSize', $event)"
+                  (change)="applyOperations()"
+                />
+              </div>
+              }
+            </div>
+
+            <div class="morph-operation-group">
+              <mat-checkbox
+                [(ngModel)]="activeOperations.close"
+                (change)="applyOperations()"
+              >
+                Close
+              </mat-checkbox>
+              @if(activeOperations.close) {
+              <div class="slider-controls">
+                <label class="slider-label"
+                  >Kernel: {{ morphParams.close.kernelSize }}</label
+                >
+                <input
+                  type="range"
+                  class="custom-slider"
+                  min="1"
+                  max="31"
+                  step="2"
+                  [value]="morphParams.close.kernelSize"
+                  (input)="onSliderChange('close', 'kernelSize', $event)"
+                  (change)="applyOperations()"
+                />
+              </div>
+              }
+            </div>
+
+            <div class="morph-operation-group">
+              <mat-checkbox
+                [(ngModel)]="activeOperations.grad"
+                (change)="applyOperations()"
+              >
+                Gradient
+              </mat-checkbox>
+              @if(activeOperations.grad) {
+              <div class="slider-controls">
+                <label class="slider-label"
+                  >Kernel: {{ morphParams.grad.kernelSize }}</label
+                >
+                <input
+                  type="range"
+                  class="custom-slider"
+                  min="1"
+                  max="31"
+                  step="2"
+                  [value]="morphParams.grad.kernelSize"
+                  (input)="onSliderChange('grad', 'kernelSize', $event)"
+                  (change)="applyOperations()"
+                />
+              </div>
+              }
+            </div>
+
+            <div class="morph-operation-group">
+              <mat-checkbox
+                [(ngModel)]="activeOperations.tophat"
+                (change)="applyOperations()"
+              >
+                Tophat
+              </mat-checkbox>
+              @if(activeOperations.tophat) {
+              <div class="slider-controls">
+                <label class="slider-label"
+                  >Kernel: {{ morphParams.tophat.kernelSize }}</label
+                >
+                <input
+                  type="range"
+                  class="custom-slider"
+                  min="1"
+                  max="31"
+                  step="2"
+                  [value]="morphParams.tophat.kernelSize"
+                  (input)="onSliderChange('tophat', 'kernelSize', $event)"
+                  (change)="applyOperations()"
+                />
+              </div>
+              }
+            </div>
+
+            <div class="morph-operation-group">
+              <mat-checkbox
+                [(ngModel)]="activeOperations.blackhat"
+                (change)="applyOperations()"
+              >
+                Blackhat
+              </mat-checkbox>
+              @if(activeOperations.blackhat) {
+              <div class="slider-controls">
+                <label class="slider-label"
+                  >Kernel: {{ morphParams.blackhat.kernelSize }}</label
+                >
+                <input
+                  type="range"
+                  class="custom-slider"
+                  min="1"
+                  max="31"
+                  step="2"
+                  [value]="morphParams.blackhat.kernelSize"
+                  (input)="onSliderChange('blackhat', 'kernelSize', $event)"
+                  (change)="applyOperations()"
+                />
+              </div>
+              }
+            </div>
+          </div>
+        </mat-expansion-panel>
+      </mat-nav-list>
+    </div>
+  </mat-grid-tile>
+
+  <mat-grid-tile [colspan]="3" [rowspan]="5">
+    <div class="video-container">
+      <canvas #canvasElement class="video-canvas"></canvas>
+      <video #videoElement hidden></video>
+    </div>
+  </mat-grid-tile>
+
+  <mat-grid-tile [colspan]="3" [rowspan]="1" class="footer-tile">
+    <div class="footer-controls">
+      <div class="bottom-controls">
+        <button mat-fab extended color="primary" (click)="toggleCamera()">
+          <mat-icon>{{ isCameraOn ? "videocam_off" : "videocam" }}</mat-icon>
+          {{ isCameraOn ? "Parar Câmera" : "Iniciar Câmera" }}
+        </button>
+      </div>
+    </div>
+  </mat-grid-tile>
+</mat-grid-list>
